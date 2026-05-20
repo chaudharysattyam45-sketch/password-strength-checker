@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Sattyam's password analyzer</h1>
+
+        <form method="POST">
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter Password"
+                       required>
+
+                <span id="togglePassword">
+                    👁
+                </span>
+
+            </div>
+
+            <button type="submit">
+                Check Strength
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>
+                Strength: {{ result }}
+            </h2>
+
+            <h3>
+                Security Score: {{ score }}/5
+            </h3>
+
+            {% if suggestions %}
+
+                <h3>Suggestions:</h3>
+
+                <ul>
+
+                    {% for tip in suggestions %}
+
+                        <li>{{ tip }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>
+                    Excellent Password Security 🎉
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        <div class="generated">
+
+            <h3>
+                Suggested Secure Password:
+            </h3>
+
+            <p>
+                {{ generated_password }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+    const togglePassword =
+        document.querySelector("#togglePassword");
+
+    const password =
+        document.querySelector("#password");
+
+    // Show/Hide Password
+    togglePassword.addEventListener("click", function () {
+
+        const type =
+            password.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+
+        password.setAttribute("type", type);
+
+    });
+
+    // Remove old result when typing new password
+    password.addEventListener("input", function () {
+
+        const resultBox =
+            document.querySelector(".result");
+
+        if (resultBox) {
+
+            resultBox.style.display = "none";
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

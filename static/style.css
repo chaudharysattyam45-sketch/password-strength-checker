@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at top left, #2563eb, transparent 30%),
+        radial-gradient(circle at bottom right, #7c3aed, transparent 30%),
+        #020617;
+
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 40px;
+
+    border-radius: 28px;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.5),
+        0 0 80px rgba(37,99,235,0.15);
+}
+
+h1 {
+    text-align: center;
+
+    margin-bottom: 28px;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.password-box {
+    position: relative;
+
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+.password-box input {
+    width: 100%;
+
+    padding: 16px 55px 16px 18px;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(255,255,255,0.05);
+
+    color: white;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+.password-box input:focus {
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,0.18);
+}
+
+.password-box input::placeholder {
+    color: #94a3b8;
+}
+
+#togglePassword {
+    position: absolute;
+
+    top: 50%;
+    right: 18px;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+
+    color: #94a3b8;
+
+    font-size: 18px;
+
+    transition: 0.2s;
+}
+
+#togglePassword:hover {
+    color: white;
+}
+
+button {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 24px rgba(37,99,235,0.3);
+}
+
+.result {
+    margin-top: 25px;
+
+    padding: 22px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.04);
+
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.result h2 {
+    font-size: 24px;
+
+    margin-bottom: 12px;
+}
+
+.result h3 {
+    font-size: 15px;
+
+    margin-top: 12px;
+
+    color: #cbd5e1;
+}
+
+ul {
+    margin-top: 12px;
+
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+
+    color: #e2e8f0;
+
+    line-height: 1.5;
+}
+
+.generated {
+    margin-top: 22px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,0.15),
+            rgba(124,58,237,0.15)
+        );
+
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.generated h3 {
+    margin-bottom: 10px;
+
+    color: #93c5fd;
+}
+
+.generated p {
+    word-break: break-word;
+
+    line-height: 1.5;
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        max-width: 500px;
+
+        padding: 35px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 28px;
+
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+
+        margin-bottom: 22px;
+    }
+
+    .password-box input {
+        padding: 14px 50px 14px 16px;
+
+        font-size: 14px;
+    }
+
+    button {
+        padding: 14px;
+
+        font-size: 14px;
+    }
+
+    .result h2 {
+        font-size: 22px;
+    }
+
+    .generated p {
+        font-size: 14px;
+    }
+}
+
+/* ========================= */
+/* SMALL LAPTOPS */
+/* ========================= */
+
+@media (max-height: 700px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 26px;
+
+        margin-bottom: 20px;
+    }
+}
